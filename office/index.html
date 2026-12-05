@@ -130,11 +130,13 @@ function renderAgents(D){
     var t=document.createElement('span');t.className='ag-t';t.textContent=agAgo(a.lastEventAt);t.title=agTime(a.lastEventAt);
     var d=document.createElement('span');d.className='ag-d';d.textContent=a.doing||'';
     li.appendChild(st);li.appendChild(n);li.appendChild(t);li.appendChild(d);(a.state==='idle'?ui:u).appendChild(li)});
-  var det=document.getElementById('ag-idle');det.hidden=!cnt.idle;document.getElementById('ag-idle-sum').textContent='خاملين ('+cnt.idle+') · اضغط للعرض';
+  var det=document.getElementById('ag-idle');det.hidden=!cnt.idle;agIdleCnt=cnt.idle;agLabel();
   var up=D.meta&&D.meta[0]&&D.meta[0].updatedAt;
   document.getElementById('ag-sub').textContent=A.length+' وكيل نشط في آخر 3 أيام'+(up?' · آخر تحديث '+agTime(up)+' (القاهرة)':'');
   sec.hidden=false;agJump();
 }
+var agIdleCnt=0;function agLabel(){var d=document.getElementById('ag-idle');document.getElementById('ag-idle-sum').textContent='خاملين ('+agIdleCnt+') · '+(d.open?'اضغط للإخفاء':'اضغط للعرض')}
+document.getElementById('ag-idle').addEventListener('toggle',agLabel);
 function agJump(){var sec=document.getElementById('agents'),j=document.getElementById('agent-jump');if(!sec||sec.hidden){j.hidden=true;return}var r=sec.getBoundingClientRect();j.hidden=r.top<innerHeight*0.6}
 addEventListener('scroll',agJump,{passive:true,capture:true});addEventListener('resize',agJump);
 function applyData(D){try{if(globalThis.__OFFICE_SET_DATA__)globalThis.__OFFICE_SET_DATA__(D)}catch(e){}try{renderAgents(D)}catch(e){}}
